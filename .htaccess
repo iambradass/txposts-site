@@ -5,6 +5,9 @@ RewriteEngine On
 # Search Console verification file: serve as-is, never redirect
 RewriteRule ^google[0-9a-f]+\.html$ - [L]
 
+# Developer/AI notes (README.md, AGENTS.md, CLAUDE.md) are not part of the website
+RewriteRule \.md$ - [F,L]
+
 # Force HTTPS (skipped for local testing)
 RewriteCond %{HTTP_HOST} !^(localhost|127\.)
 RewriteCond %{HTTPS} !=on
